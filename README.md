@@ -6,6 +6,8 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bahodurusmonov/opendata-project-air-quality/blob/main/air_quality_moscow.ipynb)
 
+**Веб-сервис «Монитор качества воздуха Москвы»:** [открыть сайт](https://bahodurusmonov.github.io/opendata-project-air-quality/) — 9 проверок релиза, карта станций, сравнение с ВОЗ и прогноз NO₂ прямо в браузере.
+
 ## О чём проект
 Москва публикует результаты автоматической сети «Мосэкомониторинга» как открытые данные. По этим данным
 проект отвечает на три вопроса: **где**, **когда** и **почему** воздух в городе грязнее, и можно ли
