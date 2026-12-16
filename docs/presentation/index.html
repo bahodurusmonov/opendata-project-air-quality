@@ -306,22 +306,19 @@ html,body{margin:0;height:100%;background:#0c1826;overflow:hidden}
 <h2 class="title" style="width:1500px; margin:0 0 40px;">Ridge снижает ошибку на 13 %, но месячный NO₂ прогнозируется слабо</h2>
 <div class="row" style="gap:64px;">
 <div class="col" style="width:1060px;">
-<table class="t" style="font-size:26px;">
-<tr><th style="width:36%;">Модель</th><th style="width:15%; text-align:right;">CV MAE</th><th style="width:16%; text-align:right;">Тест MAE</th><th style="width:19%; text-align:right;">Тест RMSE</th><th style="text-align:right;">R²</th></tr>
-<tr><td>Среднее train (baseline)</td><td style="text-align:right;">6,57</td><td style="text-align:right;">5,75</td><td style="text-align:right;">7,49</td><td style="text-align:right;">0,00</td></tr>
-<tr><td>Инерция: lag1</td><td style="text-align:right;">6,43</td><td style="text-align:right;">5,94</td><td style="text-align:right;">7,86</td><td style="text-align:right;">−0,10</td></tr>
-<tr><td>Сезонная инерция: lag12</td><td style="text-align:right;">7,07</td><td style="text-align:right;">5,39</td><td style="text-align:right;">7,17</td><td style="text-align:right;">0,08</td></tr>
-<tr><td>LinearRegression</td><td style="text-align:right;">7,10</td><td style="text-align:right;">5,94</td><td style="text-align:right;">6,68</td><td style="text-align:right;">0,20</td></tr>
-<tr class="hl"><td>Ridge: лаги + сезон (выбрана)</td><td style="text-align:right;">6,02</td><td style="text-align:right;">5,80</td><td style="text-align:right;">6,51</td><td style="text-align:right;">0,24</td></tr>
-<tr><td>Ridge: + погода</td><td style="text-align:right;">6,13</td><td style="text-align:right;">6,21</td><td style="text-align:right;">6,60</td><td style="text-align:right;">0,22</td></tr>
+<table class="t" style="font-size:30px;">
+<tr><th style="width:52%; text-align:left;">Модель</th><th style="width:26%; text-align:right;">Средняя ошибка (MAE)</th><th style="text-align:right;">RMSE</th></tr>
+<tr><td style="padding:14px 0;">Среднее прошлых лет (baseline)</td><td style="text-align:right;">5,75</td><td style="text-align:right;">7,49</td></tr>
+<tr><td style="padding:14px 0;">Как год назад</td><td style="text-align:right;">5,39</td><td style="text-align:right;">7,17</td></tr>
+<tr class="hl"><td style="padding:14px 0;">Ridge-регрессия (выбрана)</td><td style="text-align:right;">5,80</td><td style="text-align:right;">6,51</td></tr>
 </table>
-<p class="cap" style="margin-top:16px;">Ошибки в мкг/м³. CV: TimeSeriesSplit, 5 × 12 мес. Тест: 04.2025–09.2026 (18 мес.)</p>
+<p class="cap" style="margin-top:16px;">Ошибки на тесте 04.2025–09.2026 (модель его не видела), мкг/м³</p>
 </div>
 <div class="col grow">
 <p class="cap" style="margin:0 0 8px;">RMSE на тесте, мкг/м³</p>
 <p class="big">6,51</p>
 <p class="cap">Ridge против 7,49 у baseline</p>
-<p class="lead" style="font-size:26px; margin-top:32px;">Честно: по MAE простая сезонная инерция лучше (5,39 против 5,80). Выбор модели сделан по CV до просмотра теста.</p>
+<p class="lead" style="font-size:26px; margin-top:32px;">Честно: по средней ошибке правило «как год назад» лучше (5,39 против 5,80). Модель выбрана заранее, до проверки на тесте.</p>
 </div>
 </div>
 <div class="card" style="flex-direction:row; align-items:center; gap:40px; padding:22px 40px; margin-top:32px;">
